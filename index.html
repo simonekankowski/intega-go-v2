@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da">
-<head><meta name="robots" content="noindex, nofollow">
+<head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Intega Go · prototype</title>
@@ -397,6 +397,7 @@ background:linear-gradient(var(--card) 30%,rgba(255,255,255,0)) top/100% 24px no
 .mfl.scroll .li{scroll-snap-align:start;background:transparent}
 .phone.modal-open .bottom{visibility:hidden}
 .fv2{font-weight:600;color:var(--ink);white-space:nowrap}
+.draftc{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 16px;margin:0 0 16px;font-size:13px}.draftc>span{flex:1;color:var(--muted);font-size:11px}.draftc b{display:block;color:var(--ink);font-size:13px;font-weight:600}.draftc .btns{width:auto;height:40px;margin:0;padding:0 14px}.draftc .lnk{margin:0;min-height:40px;padding:0 8px}
 .copyrow{display:flex;align-items:center;gap:8px;text-align:left}
 .seg{display:flex;background:var(--btn);border-radius:12px;padding:3px;margin:0 0 12px}
 .seg button{flex:1;height:40px;border-radius:10px;font-weight:600;font-size:13px;color:#4F6668;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -731,7 +732,7 @@ const escH=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const UDL=[
  {m:'Juli 2026',d:'23. jul.',n:'Frokost udenbys',a:95,s:'Afventer',ai:true,bilag:'kvittering_frokost.jpg',h:[['done','Oprettet','23. jul. kl. 12.40','Beløb og dato er udfyldt af AI ud fra bilaget.'],['done','Redigeret af dig','23. jul. kl. 12.42','Note tilføjet: Frokost med kunde.'],['done','Indsendt','23. jul. kl. 12.43',''],['now','Afventer godkendelse','Hos din leder',''],['next','Udbetales','Med næste løn, 30. jul.','']]},
  {m:'Juli 2026',d:'21. jul.',n:'Kundegave',a:230,s:'Udbetalt',bilag:'gave_kvittering.pdf',h:[['done','Oprettet og indsendt','21. jul. kl. 15.10',''],['done','Godkendt','22. jul. kl. 09.02','Godkendt af din leder.'],['done','Udbetalt','30. jul.','Med lønnen for juli.']]},
- {m:'Juli 2026',d:'2. jul.',n:'Kaffe på farten',a:45,s:'Afvist',why:'Afvist af din leder: bilaget mangler.',bilag:'',h:[['done','Oprettet og indsendt','2. jul. kl. 08.15','Uden bilag.'],['stop','Afvist','3. jul. kl. 10.30','Begrundelse fra din leder: Bilaget mangler.']]},
+ {m:'Juli 2026',d:'2. jul.',n:'Kaffe på farten',a:45,s:'Bilag',why:'Hanne Kjær har bedt om kvitteringen.',bilag:'',h:[['done','Oprettet og indsendt','2. jul. kl. 08.15','Uden bilag.'],['now','Afventer bilag','Hos dig','Hanne Kjær har bedt om kvitteringen 3. jul. kl. 10.30.'],['next','Godkendes','Hos din leder, når bilaget er vedhæftet','']]},
  {m:'Juni 2026',d:'12. jun.',n:'Parkering, kundemøde',a:180,s:'Udbetalt',auto:true,bilag:'parkering_12jun.png',h:[['done','Oprettet automatisk','12. jun.','Beregnet ud fra din kørsel samme dag.'],['done','Godkendt','13. jun. kl. 11.20','Godkendt af din leder.'],['done','Udbetalt','30. jun.','Med lønnen for juni.']]},
  {m:'Maj 2026',d:'28. maj',n:'Hotel, messe i Herning',a:1240,s:'Udbetalt',ai:true,bilag:'hotel_herning.pdf',h:[['done','Oprettet','28. maj kl. 21.05','Beløb og dato er udfyldt af AI ud fra bilaget.'],['done','Indsendt','28. maj kl. 21.06',''],['done','Godkendt','29. maj kl. 08.40','Godkendt af din leder.'],['done','Udbetalt','30. jun.','Med lønnen for juni.']]}];
 const TEAM={k1:{n:'Jonas Holm',i:'JH',t:'Ferie',p:'27.–31. jul.',q:'5 dage',w:'3 dage',flag:'Ikke nok feriedage',why:'Jonas søger 5 dage, men har kun 3,5 dage til rådighed. Godkender du, holder han 1,5 dag som ferie på forskud.',saldo:'3,5 → −1,5 dage',kig:true},
@@ -758,7 +759,7 @@ const NEWS=[
  {id:'e',ic:'user',t:'Din bankkonto er opdateret',m:'Ændringen er godkendt',tm:'28. okt.',go:'profil'},
  {id:'f',ic:'clock',t:'Ny arbejdsplan for december',m:'Gælder fra 1. december · 37 t om ugen',tm:'27. okt.',go:'tidsoverblik'}];
 const nrow=n=>{const u=!S.read[n.id];return '<div class="nrow'+(u?' unread':'')+'"><button class="nmain" data-news="'+n.id+'" aria-label="'+(u?'Ulæst. ':'')+n.t+'. '+n.m+'. '+n.tm+'"><span class="ic" aria-hidden="true">'+I[n.ic]+'</span><span class="tx"><b>'+n.t+'</b><span class="m">'+n.m+'</span></span>'+'<span class="tm">'+n.tm+'</span></button></div>';};
-const S={stack:['overblik'],pick:{},per:0,pOpen:{},pi:{tlf:'+45 22 33 44 55',mail:'maria.lindberg@gmail.com',vej:'Vestergade 12, 2. th.',post:'8000',by:'Aarhus C',reg:'1551',konto:'0004821377',bankPend:false,par:[{n:'Anders Lindberg',r:'Ægtefælle',t:'+45 40 11 22 33'}],biler:[{n:'Toyota Yaris',p:'XY 54 321'},{n:'Familiebil',p:'AB 12 345'}]},bil:0,bilSheet:false,pf:'',pidx:-1,dismissed:{},info:true,sel:19,fer:{s:17,e:21},tid:{start:'06:50',pause:30,end:'16:04'},q:'',gps:false,tur:true,timeb:false,bilag:true,basisType:'Sygdom',modal:null,firma:'',user:'',pass:'',loginErr:false,pin:'',pinBad:false,track:false,trackPaused:false,adr:{start:'Gærtorvet 3, 1779 København',dest:'Refshalevej 96, 1432 København'},adrField:'start',aq:'',fq:'',locOK:false,m2:null,gode:'fitness',G:{avis:'off',fitness:'on',frokost:'on',sund:'on'},fo:14,barselSent:false,lang:'Dansk',autoLoc:false,autoWifi:false,nPush:true,nMail:false,nGodk:true,nLon:true,nFerie:true,nPaam:false,leder:true,own:{bilag:'open',barsel:'open',ret:'open',ferieafv:'open',ferieov:'open',syg:'open'},teamS:{k1:'open',k2:'open',c1:'open',c2:'open',c3:'open',c4:'open',c5:'open',c6:'open',c7:'open',c8:'open',c9:'open',c10:'open',c11:'open',c12:'open',c13:'open'},ofane:'team',showAll:false,selMode:false,read:{d:true,e:true,f:true},nytFane:'alle',opg:'ferieov',team:'k1',sheet:null,afvisWhy:'',afvisTxt:'',afvisErr:false,done:[]};
+const S={stack:['overblik'],pick:{},per:0,pOpen:{},pi:{tlf:'+45 22 33 44 55',mail:'maria.lindberg@gmail.com',vej:'Vestergade 12, 2. th.',post:'8000',by:'Aarhus C',reg:'1551',konto:'0004821377',bankPend:false,par:[{n:'Anders Lindberg',r:'Ægtefælle',t:'+45 40 11 22 33'}],biler:[{n:'Toyota Yaris',p:'XY 54 321'},{n:'Familiebil',p:'AB 12 345'}]},bil:0,bilSheet:false,pf:'',pidx:-1,dismissed:{},info:true,sel:19,fer:{s:17,e:21},tid:{start:'06:50',pause:30,end:'16:04'},q:'',gps:false,tur:true,timeb:false,bilag:true,basisType:'Sygdom',modal:null,firma:'',user:'',pass:'',loginErr:false,pin:'',pinBad:false,track:false,trackPaused:false,adr:{start:'Gærtorvet 3, 1779 København',dest:'Refshalevej 96, 1432 København'},adrField:'start',aq:'',fq:'',locOK:false,m2:null,gode:'fitness',G:{avis:'off',fitness:'on',frokost:'on',sund:'on'},fo:14,barselSent:false,lang:'Dansk',autoLoc:false,autoWifi:false,nPush:true,nMail:false,nGodk:true,nLon:true,nFerie:true,nPaam:false,leder:true,own:{bilag:'open',barsel:'open',ferieafv:'open',ferieov:'open',syg:'open'},teamS:{k1:'open',k2:'open',c1:'open',c2:'open',c3:'open',c4:'open',c5:'open',c6:'open',c7:'open',c8:'open',c9:'open',c10:'open',c11:'open',c12:'open',c13:'open'},ofane:'team',showAll:false,selMode:false,read:{d:true,e:true,f:true},nytFane:'alle',opg:'ferieov',team:'k1',sheet:null,afvisWhy:'',afvisTxt:'',afvisErr:false,done:[]};
 const ownOpen=()=>Object.values(S.own).filter(v=>v==='open').length;
 const teamOpen=()=>S.leder?Object.values(S.teamS).filter(v=>v==='open').length:0;
 const MONTHS=['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
@@ -833,8 +834,15 @@ function DPSHEET(){const k=S.dp,full=DPFULL.includes(k),m=full?S.dpM:DPM[k],y=fu
 const nf=n=>n.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2});
 const cur=()=>S.stack[S.stack.length-1];
 function go(id){S.stack.push(id);render(true);}
-function back(){if(S.stack.length>1)S.stack.pop();render(true);}
-function tab(id){S.stack=[id];render(true);}
+
+const FORMS=['arbejdstid','koersel','udlaeg','basis','ferie','fleksopt'];
+function snapF(){return [...screen.querySelectorAll('input,textarea,select')].filter(e=>e.type!=='file'&&e.id!=='q'&&e.id!=='uq').map(e=>e.type==='checkbox'||e.type==='radio'?e.checked:e.value);}
+function applyF(v){[...screen.querySelectorAll('input,textarea,select')].filter(e=>e.type!=='file'&&e.id!=='q'&&e.id!=='uq').forEach((e,i)=>{if(i>=v.length)return;if(e.type==='checkbox'||e.type==='radio')e.checked=v[i];else e.value=v[i];});}
+function leaveForm(){const cid=cur();if(S._noDraft){S._noDraft=false;S._base=null;return;}if(!FORMS.includes(cid))return;const v=snapF();
+  if(JSON.stringify(v)!==JSON.stringify(S._baseVals||[])){const L={arbejdstid:'Arbejdstid',koersel:'Kørsel',udlaeg:'Udlæg',basis:S.basisType||'Registrering',ferie:'Hold fri',fleksopt:'Flekstid optjent'};S.draft={id:cid,vals:v,lbl:L[cid],ctx:{basisType:S.basisType,friType:S.friType}};setTimeout(()=>toast('Din registrering er gemt som kladde',()=>{S.draft=null;render();}),0);}
+  S._base=null;}
+function back(){leaveForm();if(S.stack.length>1)S.stack.pop();render(true);}
+function tab(id){leaveForm();S.stack=[id];render(true);}
 const TABROOT={flexdag:'profil',pinfo:'profil',pedit:'profil',overblik:'overblik',registrer:'registrer',tilfoej:'registrer',arbejdstid:'registrer',flere:'registrer',ferie:'registrer',koersel:'registrer',udlaeg:'registrer',basis:'registrer',profil:'profil',loendata:'profil',periode:'profil',fridage:'profil',fleks:'profil',tidsoverblik:'profil',udlaegliste:'overblik',udlaegdetalje:'overblik',nyt:'overblik',adresse:'registrer',goder:'profil',gode:'profil',barsel:'profil',barselplan:'profil',barselret:'profil',indst:'profil',sprog:'profil',autoreg:'profil',notif:'profil',login:'',firma:'',laasop:'',opgaver:'opgaver',opgave:'opgaver',teamdetalje:'opgaver'};
 const AUTH=new Set(['login','firma','laasop']);
 
@@ -912,21 +920,23 @@ overblik(){
 udlaegliste(){
   const R=UDL;
   const f=S.uf||'Alle', q=(S.uq||'').toLowerCase();
-  const rows=R.filter(r=>(f==='Alle'||r.s===f)&&r.n.toLowerCase().includes(q));
+  
+  const SL={Afventer:'Afventer godkendelse',Bilag:'Afventer bilag',Udbetalt:'Udbetalt',Afvist:'Afvist'};
+  const rows=R.filter(r=>(f==='Alle'||r.s===f||(f==='Afventer'&&r.s==='Bilag'))&&r.n.toLowerCase().includes(q));
   let h=head('back')+'<h1 class="title" style="margin-top:-8px">Udlæg</h1>';
   h+='<div class="owed"><span>Til gode<br><b>95 kr.</b></span><button class="cta" style="width:auto;padding:0 16px;margin:0" data-go="udlaeg">'+I.plus+' Nyt udlæg</button></div>';
   h+='<label for="uq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Søg i udlæg</label><input id="uq" class="search2" placeholder="Søg i udlæg" value="'+(S.uq||'')+'">';
-  h+='<div class="fchips" role="group" aria-label="Filtrér på status">'+['Alle','Afventer','Afvist','Udbetalt'].map(x=>'<button class="fchip" data-uf="'+x+'" aria-pressed="'+(x===f)+'">'+x+'</button>').join('')+'</div>';
+  h+='<div class="fchips" role="group" aria-label="Filtrér på status">'+['Alle','Afventer','Udbetalt'].map(x=>'<button class="fchip" data-uf="'+x+'" aria-pressed="'+(x===f)+'">'+x+'</button>').join('')+'</div>';
   let cur='';
   rows.forEach(r=>{ if(r.m!==cur){cur=r.m; const tot=rows.filter(x=>x.m===cur).reduce((a,b)=>a+b.a,0); h+='<div class="ghead"><span>'+cur+'</span><span>'+tot.toLocaleString('da-DK')+' kr.</span></div>';}
     const tags=(r.auto?'<span class="tagauto">Automatisk beregnet</span>':'');
-    h+='<div class="xrow" style="flex-direction:column;gap:0"><button class="xmain" data-ud="'+UDL.indexOf(r)+'" aria-label="'+r.n+', '+r.a+' kr., '+r.s+'. Se detaljer og historik"><span class="d"><b>'+r.n+'</b><span class="st"><span>'+r.d+' · '+r.s+'</span>'+tags+'</span></span><span class="amt">'+r.a.toLocaleString('da-DK')+' kr.</span>'+I.chev+'</button>'+(r.why?'<div class="why">'+r.why+'</div><button class="again" data-go="udlaeg">Indsend igen med bilag</button>':'')+'</div>';});
+    h+='<div class="xrow" style="flex-direction:column;gap:0"><button class="xmain" data-ud="'+UDL.indexOf(r)+'" aria-label="'+r.n+', '+r.a+' kr., '+SL[r.s]+'. Se detaljer og historik"><span class="d"><b>'+r.n+'</b><span class="st"><span>'+r.d+' · '+SL[r.s]+'</span>'+tags+'</span></span><span class="amt">'+r.a.toLocaleString('da-DK')+' kr.</span>'+I.chev+'</button>'+(r.why?'<div class="why">'+r.why+'</div>'+(r.s==='Bilag'?'<button class="again" data-opg="bilag">Vedhæft kvittering</button>':'<button class="again" data-go="udlaeg">Indsend igen med bilag</button>'):'')+'</div>';});
   if(!rows.length) h+='<p class="helper" style="text-align:center;margin-top:24px">Ingen udlæg matcher.</p>';
   return h;
 },
 udlaegdetalje(){
   const r=UDL[S.ud||0];
-  const lab={Afventer:['wait','Afventer godkendelse'],Udbetalt:['on','Udbetalt'],Afvist:['off','Afvist']}[r.s];
+  const lab={Afventer:['wait','Afventer godkendelse'],Bilag:['wait','Afventer bilag'],Udbetalt:['on','Udbetalt'],Afvist:['off','Afvist']}[r.s];
   const tags=(r.auto?'<span class="tagauto">Automatisk beregnet</span>':'');
   let h=head('back')+'<h1 class="title" style="margin-top:-8px">'+r.n+'</h1>'+
   '<div class="owed" style="display:block"><span style="color:var(--muted);font-size:11px">Beløb</span><div style="font-size:28px;font-weight:700;margin:2px 0 8px">'+r.a.toLocaleString('da-DK')+' kr.</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="stt '+lab[0]+'">'+lab[1]+'</span>'+tags+'</div></div>'+
@@ -934,11 +944,12 @@ udlaegdetalje(){
   '<p class="sec-h">Aktivitetshistorik</p><ol class="hist" aria-label="Aktivitetshistorik">'+
   r.h.map(e=>'<li class="'+e[0]+'"'+(e[0]==='now'?' aria-current="step"':'')+'><b>'+e[1]+'</b><small>'+e[2]+'</small>'+(e[3]?'<span class="hn">'+e[3]+'</span>':'')+'</li>').join('')+'</ol>';
   if(r.s==='Afvist') h+='<button class="btnp" data-go="udlaeg">Indsend igen med bilag</button>';
+  if(r.s==='Bilag') h+='<button class="btnp" data-opg="bilag">Vedhæft kvittering</button>';
   if(r.s==='Afventer') h+='<button class="btns" style="margin-top:16px" data-go="udlaeg">Ret udlæg</button><p class="helper">Du kan rette udlægget, indtil din leder har godkendt det.</p>';
   return h;
 },
 opgaver(){
-  const OWN=[['bilag','Vedhæft','Vedhæft kvittering til udlæg','Hanne Kjær har bedt om bilaget · Hotel, messe i Herning','',0],['barsel','Planlæg','Planlæg din barsel','Hanne Kjær har startet dit barselsforløb. Angiv din terminsdato.','Frist 3 mdr. før termin',0],['ret','Ret','Ret dit afviste udlæg','Kaffe på farten · 45 kr. · Bilaget mangler','',0],['ferieafv','Ret','Din ferie 27.–31. juli er afvist','Din leder foreslår uge 32 i stedet','',0],['ferieov','Vælg','3 feriedage udløber 31. december','Planlæg ferien, eller overfør dagene til næste år','Frist 31. dec.',1],['syg','Bekræft','Din leder har registreret sygdom','4. november · hele dagen','',0]];
+  const OWN=[['bilag','Vedhæft','Vedhæft kvittering til udlæg','Hanne Kjær har bedt om bilaget · Kaffe på farten','',0],['barsel','Planlæg','Planlæg din barsel','Hanne Kjær har startet dit barselsforløb. Angiv din terminsdato.','Frist 3 mdr. før termin',0],['ferieafv','Ret','Din ferie 27.–31. juli er afvist','Din leder foreslår uge 32 i stedet','',0],['ferieov','Vælg','3 feriedage udløber 31. december','Planlæg ferien, eller overfør dagene til næste år','Frist 31. dec.',1],['syg','Bekræft','Din leder har registreret sygdom','4. november · hele dagen','',0]];
   const own=OWN.filter(o=>S.own[o[0]]==='open');
   const card=o=>'<button class="tcard" data-opg="'+o[0]+'"><span style="flex:1"><span class="k">'+o[1]+(o[4]?' · '+o[4]:'')+'</span><b>'+o[2]+'</b><span class="m">'+o[3]+'</span></span>'+I.chev+'</button>';
   const ids=S.leder?Object.keys(TEAM).filter(k=>S.teamS[k]==='open'):[];
@@ -979,8 +990,8 @@ opgave(){
    '<p class="sec-h">Begrundelse fra din leder</p><div class="per" style="line-height:1.5">„Afdelingen er desværre underbemandet sidste uge i juli. Efterfølgende uge er dog okay.“</div>'+
    '<button class="btnp" data-act="ferie-alt">Registrér 3.–7. august i stedet</button><button class="btns" data-act="afvok">Jeg finder selv en anden periode</button>';
   if(k==='bilag') return head('back')+'<h1 class="title" style="margin-top:-8px">Vedhæft kvittering</h1>'+
-   '<p class="sec-h">Besked fra Hanne Kjær (din leder)</p><div class="per" style="line-height:1.5">„Hej! Kan du vedhæfte kvitteringen for hotellet til messen i Herning? Så godkender jeg udlægget med det samme. Tak 🙂“<small style="display:block;color:var(--muted);margin-top:6px">I dag kl. 09.14</small></div>'+
-   '<div class="list"><div class="li"><span>Udlæg</span><span class="v">Hotel, messe i Herning</span></div><div class="li"><span>Beløb</span><span class="v">1.240,00 kr.</span></div><div class="li"><span>Status</span><span class="stt wait">Afventer bilag</span></div></div>'+
+   '<p class="sec-h">Besked fra Hanne Kjær (din leder)</p><div class="per" style="line-height:1.5">„Hej! Kan du vedhæfte kvitteringen for kaffen d. 2. juli? Så godkender jeg udlægget med det samme. Tak 🙂“<small style="display:block;color:var(--muted);margin-top:6px">3. jul. kl. 10.30</small></div>'+
+   '<div class="list"><div class="li"><span>Udlæg</span><span class="v">Kaffe på farten · 2. jul.</span></div><div class="li"><span>Beløb</span><span class="v">45,00 kr.</span></div><div class="li"><span>Status</span><span class="stt wait">Afventer bilag</span></div></div>'+
    '<button class="btnp" data-act="bilagsend">Vedhæft kvittering</button><button class="btns" data-act="bilagsvar">Skriv til Hanne</button><p class="helper">Du kan tage et billede af kvitteringen eller vælge en fil. Udlægget går videre til Hanne, så snart bilaget er vedhæftet.</p>';
   if(k==='syg') return head('back')+'<h1 class="title" style="margin-top:-8px">Bekræft sygdom</h1><p class="lede">Din leder har registreret sygdom for dig. Tjek, at det passer.</p>'+
    '<div class="list"><div class="li"><span>Dato</span><span class="v">4. november 2026</span></div><div class="li"><span>Type</span><span class="v">Sygdom, hele dagen</span></div><div class="li"><span>Registreret af</span><span class="v">Din leder, 4. nov. kl. 08.12</span></div></div>'+
@@ -1014,7 +1025,7 @@ registrer(){
   const RD=S.regDone||(S.regDone={});
   
   const view=S.regView||'uge';
-  let h='<h1 class="title">Registrér</h1><div class="seg" role="tablist" aria-label="Vis">'+[['uge','Uge'],['maaned','Måned']].map(x=>'<button role="tab" data-act="rv_'+x[0]+'" aria-selected="'+(view===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+  let h='<h1 class="title">Registrér</h1>'+(S.draft?'<div class="draftc" role="status"><span><b>Registrering i gang</b>'+S.draft.lbl+' · ikke sendt endnu</span><button class="btns" data-act="draftgo">Fortsæt</button><button class="lnk" data-act="draftdel">Slet</button></div>':'')+'<div class="seg" role="tablist" aria-label="Vis">'+[['uge','Uge'],['maaned','Måned']].map(x=>'<button role="tab" data-act="rv_'+x[0]+'" aria-selected="'+(view===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
   if(view==='maaned') h+='<div class="wkbar" style="padding-bottom:8px">'+cal({year:2026,month:7,sel:S.sel,today:25,dots:[3,4,5,6,7,8,10,11,12,13,14,17,18,19,24].concat(Object.keys(RD).map(Number))})+'</div>';
   else{const dow=(new Date(2026,7,S.sel).getDay()+6)%7,mon=S.sel-dow,wkno=Math.ceil(((new Date(2026,7,mon)-new Date(2026,0,1))/864e5+4)/7);
     const days=[0,1,2,3,4,5,6].map(i=>mon+i),inA=d=>d>=1&&d<=31,tot=days.filter(inA).reduce((t,d)=>t+regMin(d),0);
@@ -1598,7 +1609,7 @@ const screen=document.getElementById('screen');
 function syncTitle(){const ct=document.getElementById('ctitle');const lab=ct.dataset.label||'';const t=screen.querySelector('h1.title');const show=!!(lab&&t&&t.getBoundingClientRect().bottom<screen.getBoundingClientRect().top+52);ct.classList.toggle('show',show);ct.textContent=show?lab:'';}
 screen.addEventListener('scroll',syncTitle,{passive:true});
 
-const EN={"Se detaljer":"See details","Skjul detaljer":"Hide details","Brugt":"Used","I ferieåret, siden 1. sep. 2026":"This holiday year, since 1 Sep 2026","Du optjener":"You earn","Hver måned, du er ansat med løn":"Each month you are employed with pay","2,08 dage pr. md.":"2.08 days per month","Planlæg dem, eller aftal at overføre dem.":"Plan them, or agree to transfer them.","Vælg de dage, du vil kopiere arbejdstiden til.":"Choose the days to copy the working time to.","Vælg de dage, du vil registrere tiderne på.":"Choose the days to register the times on.","Kun arbejdstiden kopieres. Kørsel, udlæg og fravær kopieres ikke.":"Only the working time is copied. Mileage, expenses and absence are not copied.","Kopiér til andre dage":"Copy to other days","Kopiér arbejdstid fra":"Copy working time from","Registrér på flere dage":"Register on several days","Hvad skal registreres?":"What do you want to register?","Kopiér fra en dag":"Copy from a day","Skriv tider":"Enter times","Hvilke dage?":"Which days?","Samme tid på flere dage":"Same hours on several days","Kopiér arbejdstid":"Copy working hours","Kopiér fra":"Copy from","Til":"To","Vælg alle hverdage uden arbejdstid":"Select all weekdays without hours","Din normtid":"Your standard hours","Til fleks":"To flexi time","Trækkes fra fleks":"Taken from flexi time","Hvad skal de ekstra timer være?":"What should the extra hours be?","Omsorgsdage":"Care days","Barns 1. sygedag":"Child's 1st sick day","Barns 2. sygedag":"Child's 2nd sick day","Ikke dækket":"Not covered","Resten af dagen":"Rest of the day","Med løn":"Paid","Gå til Hold fri":"Go to Take time off","Registreres":"Recorded","Del af dagen":"Part of the day","Ferie, fleks, fri for egen regning m.m.":"Holiday, flexi time, unpaid leave etc.","Uden løn":"Unpaid","Fri uden løn":"Unpaid leave","Forventet løntræk":"Expected pay deduction","Ferie tilbage bagefter":"Holiday left afterwards","Hold dem som ferie på forskud i stedet":"Take them as holiday in advance instead","Hold den som ferie på forskud i stedet":"Take it as holiday in advance instead","Hold fri":"Take time off","Hvad vil du bruge?":"What will you use?","Tryk på første og sidste dag.":"Tap the first and last day.","Fleksfri":"Flexi time off","Tilbage bagefter":"Left afterwards","Til gode bagefter":"In credit afterwards",
+const EN={"Afventer bilag":"Awaiting receipt","Hanne Kjær har bedt om kvitteringen.":"Hanne Kjær has asked for the receipt.","Vedhæft kvittering":"Attach receipt","Registrering i gang":"Registration in progress","Fortsæt":"Continue","Slet":"Delete","Din registrering er gemt som kladde":"Your registration has been saved as a draft","Kladden er slettet":"The draft has been deleted","Se detaljer":"See details","Skjul detaljer":"Hide details","Brugt":"Used","I ferieåret, siden 1. sep. 2026":"This holiday year, since 1 Sep 2026","Du optjener":"You earn","Hver måned, du er ansat med løn":"Each month you are employed with pay","2,08 dage pr. md.":"2.08 days per month","Planlæg dem, eller aftal at overføre dem.":"Plan them, or agree to transfer them.","Vælg de dage, du vil kopiere arbejdstiden til.":"Choose the days to copy the working time to.","Vælg de dage, du vil registrere tiderne på.":"Choose the days to register the times on.","Kun arbejdstiden kopieres. Kørsel, udlæg og fravær kopieres ikke.":"Only the working time is copied. Mileage, expenses and absence are not copied.","Kopiér til andre dage":"Copy to other days","Kopiér arbejdstid fra":"Copy working time from","Registrér på flere dage":"Register on several days","Hvad skal registreres?":"What do you want to register?","Kopiér fra en dag":"Copy from a day","Skriv tider":"Enter times","Hvilke dage?":"Which days?","Samme tid på flere dage":"Same hours on several days","Kopiér arbejdstid":"Copy working hours","Kopiér fra":"Copy from","Til":"To","Vælg alle hverdage uden arbejdstid":"Select all weekdays without hours","Din normtid":"Your standard hours","Til fleks":"To flexi time","Trækkes fra fleks":"Taken from flexi time","Hvad skal de ekstra timer være?":"What should the extra hours be?","Omsorgsdage":"Care days","Barns 1. sygedag":"Child's 1st sick day","Barns 2. sygedag":"Child's 2nd sick day","Ikke dækket":"Not covered","Resten af dagen":"Rest of the day","Med løn":"Paid","Gå til Hold fri":"Go to Take time off","Registreres":"Recorded","Del af dagen":"Part of the day","Ferie, fleks, fri for egen regning m.m.":"Holiday, flexi time, unpaid leave etc.","Uden løn":"Unpaid","Fri uden løn":"Unpaid leave","Forventet løntræk":"Expected pay deduction","Ferie tilbage bagefter":"Holiday left afterwards","Hold dem som ferie på forskud i stedet":"Take them as holiday in advance instead","Hold den som ferie på forskud i stedet":"Take it as holiday in advance instead","Hold fri":"Take time off","Hvad vil du bruge?":"What will you use?","Tryk på første og sidste dag.":"Tap the first and last day.","Fleksfri":"Flexi time off","Tilbage bagefter":"Left afterwards","Til gode bagefter":"In credit afterwards",
 "Overblik":"Overview","Registrér":"Register","Assistent":"Assistant","Opgaver":"Tasks","Min profil":"My profile",
 "Næste løn":"Next payday","Forventet løn efter skat · 30. okt.":"Estimated take-home pay · 30 Oct","16.840 kr.":"DKK 16,840","Forventet løn efter skat 30. oktober: 16.840 kroner. Ingen afvigelser. Se seneste lønseddel":"Estimated pay on 30 October, about 16,840 kroner. In line with your usual pay. See your last payslip","Ingen afvigelser":"In line with your usual pay","Seneste løn":"Last payslip","Ferie":"Holiday","til rådighed":"available","Fleks":"Flexitime","til gode":"in credit","Udlæg":"Expenses",
 "Nye notifikationer":"New notifications","Se alle":"See all","Du mangler at registrere 2 dage":"You have 2 days to register","20. og 21. august · Der ligger forslag klar":"20 and 21 August · Suggestions are ready",
@@ -1755,6 +1766,7 @@ function render(scrollTop){
   if(scrollTop) screen.scrollTop=0;
   
   document.querySelector('.phone').classList.toggle('modal-open',!!screen.querySelector('.modal-bg'));
+  if(FORMS.includes(id)){if(S._base!==id){S._base=id;S._baseVals=snapF();}if(S.draft&&S.draft.id===id&&!S.draft.done){applyF(S.draft.vals);S.draft.done=true;}}else S._base=null;
   syncTitle();
   {const ml=document.querySelector('.mfl.scroll');if(ml){const r=ml.children;if(r.length>3)ml.style.maxHeight=(r[2].offsetTop+r[2].offsetHeight)+'px';if(S.mf.lsc!=null)ml.scrollTop=S.mf.lsc;else{const c=ml.querySelector('[aria-checked=true]');if(c)ml.scrollTop=c.offsetTop;}ml.addEventListener('scroll',()=>{S.mf.lsc=ml.scrollTop;},{passive:true});}}
   const q=document.getElementById('q'); if(q&&id==='tilfoej'&&S.focusQ){q.focus();q.setSelectionRange(q.value.length,q.value.length);S.focusQ=false;}
@@ -1824,7 +1836,7 @@ screen.addEventListener('click',e=>{
   else if(a==='bilopen'){S.bilSheet=true;render();setTimeout(()=>{const e=document.querySelector('.bilopt[aria-checked=true]');if(e)e.focus();},0);}
   else if(a==='bilclose'){S.bilSheet=false;render();const e=document.querySelector('[data-act=bilopen]');if(e)e.focus();}
   else if(a==='rmpar'){const i=S.pidx,x=S.pi.par.splice(i,1)[0];back();toast(x.n+' er fjernet',()=>{S.pi.par.splice(i,0,x);render();toast(x.n+' er tilbage');});}
-  else if(a==='save'){if(id==='koersel'){S.kfErr=false;S.kf='';}const msg={arbejdstid:S.atOT&&(mins(S.tid.end)-mins(S.tid.start)-S.tid.pause)>450?'Arbejdstiden er gemt. Overarbejdet er sendt til Hanne Kjær':'Arbejdstiden er gemt',ferie:{ferie:S.efrRest&&ferieCalc().booked>5?'Ferien og fri for egen regning':'Ferien',fleks:'Fleksfri',ffd:'Feriefridagene',sen:'Seniordagene',oms:'Omsorgsdagene',efr:'Fri for egen regning'}[S.friType||'ferie']+' er sendt til Hanne Kjær',koersel:'Kørslen er gemt',udlaeg:'Udlægget er sendt til Hanne Kjær',basis:(S.basisType==='Barn syg'||S.basisType==='Sygdom')?'Gemt. Hanne Kjær har fået besked':'Registreringen er sendt til Hanne Kjær',tidsoverblik:'Lukket'}[id]||'Gemt';back();toast(msg);}
+  else if(a==='save'){S._noDraft=true;if(S.draft&&S.draft.id===id)S.draft=null;if(id==='koersel'){S.kfErr=false;S.kf='';}const msg={arbejdstid:S.atOT&&(mins(S.tid.end)-mins(S.tid.start)-S.tid.pause)>450?'Arbejdstiden er gemt. Overarbejdet er sendt til Hanne Kjær':'Arbejdstiden er gemt',ferie:{ferie:S.efrRest&&ferieCalc().booked>5?'Ferien og fri for egen regning':'Ferien',fleks:'Fleksfri',ffd:'Feriefridagene',sen:'Seniordagene',oms:'Omsorgsdagene',efr:'Fri for egen regning'}[S.friType||'ferie']+' er sendt til Hanne Kjær',koersel:'Kørslen er gemt',udlaeg:'Udlægget er sendt til Hanne Kjær',basis:(S.basisType==='Barn syg'||S.basisType==='Sygdom')?'Gemt. Hanne Kjær har fået besked':'Registreringen er sendt til Hanne Kjær',tidsoverblik:'Lukket'}[id]||'Gemt';back();toast(msg);}
   else if(a==='ferie-alt'){if(S.own.ferieafv==='open'){S.own.ferieafv='done';S.done.push('Ny ferie 3.–7. aug. i gang');}S.fer={s:3,e:7};S.friType='ferie';S.stack=['registrer','ferie'];render(true);}
   else if(a==='fjern'){const f=S.fer;let e=(f.e||f.s)-1;while(e>f.s&&(((new Date(2026,7,e).getDay()+6)%7)>=5||e===20))e--;S.fer.e=e;render();}
   else if(a==='pdf'){toast('Lønsedlen er hentet som PDF');}
@@ -1846,6 +1858,8 @@ screen.addEventListener('click',e=>{
   else if(a.startsWith('frit_')){S.friType=a.slice(5);render();}
   else if(a==='efrrest_0'||a==='efrrest_1'){S.efrRest=a==='efrrest_1';render();}
   else if(a==='fmprev'||a==='fmnext'){S.fmo=Math.max(0,(S.fmo||0)+(a==='fmprev'?1:-1));render();}
+  else if(a==='draftgo'){const d=S.draft;if(d.ctx){if(d.ctx.basisType)S.basisType=d.ctx.basisType;if(d.ctx.friType)S.friType=d.ctx.friType;}d.done=false;go(d.id);}
+  else if(a==='draftdel'){S.draft=null;render();toast('Kladden er slettet');}
   else if(a==='fedet'){S.feDet=!S.feDet;render();}
   else if(a==='fyall'||a==='fyless'){S.fyAll=a==='fyall';render();}
   else if(a==='rv_uge'||a==='rv_maaned'){S.regView=a.slice(3);render();}
@@ -1865,7 +1879,7 @@ screen.addEventListener('click',e=>{
   else if(a==='dpclose'){const k=S.dp;S.dp=null;render();const b=document.querySelector('[data-dp="'+k+'"]');b&&b.focus();}
   else if(a==='hideinfo'){S.info=(S.per||0)+'x';render();}
   else if(a==='closemodal'){if(e.target===t||t.tagName==='BUTTON'){S.modal=null;render();}}
-  else if(a==='bilagsend'){S.own.bilag='done';S.done.unshift('Kvittering vedhæftet til udlæg');back();toast('Kvitteringen er sendt til Hanne Kjær');}
+  else if(a==='bilagsend'){S.own.bilag='done';{const u=UDL.find(x=>x.n==='Kaffe på farten');if(u){u.s='Afventer';u.why='';u.bilag='kvittering_kaffe.jpg';u.h=[u.h[0],['done','Bilag vedhæftet','I dag',''],['now','Afventer godkendelse','Hos din leder',''],['next','Udbetales','Med næste løn','']];}}S.done.unshift('Kvittering vedhæftet til udlæg');back();toast('Kvitteringen er sendt til Hanne Kjær');}
   else if(a==='bilagsvar'){toast('Ikke en del af prototypen');}
   else if(a==='rmbilag'){S.bilag=false;S.dates=S.dates||{};S.dates.ud=null;render();}
   else if(a==='addbilag'){S.bilag=true;S.aiUndo=false;S.dates=S.dates||{};S.dates.ud=21;render();
