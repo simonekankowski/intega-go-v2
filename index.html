@@ -68,12 +68,13 @@ input{font:inherit;color:inherit}
 .li .sub{display:block;font-size:11px;color:var(--soft);margin-top:2px}
 .regrow{background:var(--card);border-radius:16px;padding:0 16px;height:48px;display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;font-size:13px}
 .regrow b{font-weight:600;flex:1;text-align:left}
-.regrow .v{color:var(--muted);display:flex;gap:8px;align-items:center}
-.cta{width:100%;height:42px;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.regrow .v{color:var(--ink);font-weight:600;display:flex;gap:8px;align-items:center}
+.regrow .t2 .sub{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px;text-align:left}
+.cta{width:100%;height:48px;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
 .cal{font-size:13px}
 .cal.box{background:var(--card);border-radius:16px;padding:16px 16px 12px}
 .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.cal-h .m{font-size:13px}
+.cal-h .m{font-size:13px;font-weight:700}
 .cal-nav{width:40px;height:40px;display:grid;place-items:center;border-radius:12px}
 .cal-nav:disabled{opacity:.3;cursor:default}
 .cal-nav.boxed{border:1px solid var(--line)}
@@ -370,7 +371,7 @@ input{font:inherit;color:inherit}
 .wkh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px}
 .wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wday{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:12px;min-height:72px;color:var(--ink)}
-.wday .wn{font-size:11px;color:var(--soft)}
+.wday .wn{font-size:13px;color:var(--soft)}
 .wday .wdt{font-size:15px;font-weight:600}
 .wday .wh{font-size:11px;color:var(--muted);white-space:nowrap}
 .wday.today .wdt{text-decoration:underline;text-underline-offset:3px}
@@ -1013,11 +1014,11 @@ registrer(){
     h+='<button class="regrow" data-go="arbejdstid"><span aria-hidden="true">'+I.okc+'</span><b>Arbejdstid</b><span class="v">7 t 30 min '+I.chev+'</span></button>';
     if(S.sel===19){
       h+='<button class="regrow" data-go="koersel"><span aria-hidden="true">'+I.okc+'</span><span class="t2"><b>Kørselsgodtgørelse</b><span class="tagauto">Automatisk beregnet</span></span><span class="v">10,8 km · 42,55 kr. '+I.chev+'</span></button>';
-      h+='<button class="regrow" data-go="udlaeg"><span aria-hidden="true">'+I.clock+'</span><span class="t2"><b>Udlæg</b><span class="tagauto">Frokost udenbys</span></span><span class="v">95 kr. '+I.chev+'</span></button>';
+      h+='<button class="regrow" data-go="udlaeg"><span aria-hidden="true">'+I.clock+'</span><span class="t2"><b>Udlæg</b><span class="sub">Frokost udenbys</span></span><span class="v">95 kr. '+I.chev+'</span></button>';
     }
   } else if(S.sel===24){
     
-    const row=(go,b,sub,v)=>'<button class="regrow" data-go="'+go+'"><span aria-hidden="true">'+I.clock+'</span><span class="t2"><b>'+b+'</b><span class="tagauto">'+sub+'</span></span><span class="v">'+v+' '+I.chev+'</span></button>';
+    const row=(go,b,sub,v)=>'<button class="regrow" data-go="'+go+'"><span aria-hidden="true">'+I.clock+'</span><span class="t2"><b>'+b+'</b><span class="sub">'+sub+'</span></span><span class="v">'+v+' '+I.chev+'</span></button>';
     h+=row('arbejdstid','Arbejdstid','07:00–11:00','4 t')+row('arbejdstid','Arbejdstid','13:30–17:00','3 t 30 min')+row('basis','Lægebesøg','Fravær · 11:30–13:00','1 t 30 min')+row('koersel','Kørselsgodtgørelse','Kundemøde i Valby','18,6 km · 73,28 kr.')+row('udlaeg','Udlæg','Parkering','45 kr.');
   } else if([3,4,5,6,7,10,11,12,13,14].includes(S.sel)||RD[S.sel]){
     h+='<button class="regrow" data-go="arbejdstid"><span aria-hidden="true">'+I.okc+'</span><b>Arbejdstid</b><span class="v">7 t 30 min '+I.chev+'</span></button>';
