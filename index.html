@@ -395,6 +395,7 @@ input{font:inherit;color:inherit}
 .mfl.scroll{position:relative;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;
 background:linear-gradient(var(--card) 30%,rgba(255,255,255,0)) top/100% 24px no-repeat local,linear-gradient(rgba(255,255,255,0),var(--card) 70%) bottom/100% 24px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(6,48,51,.18),transparent) top/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(6,48,51,.18),transparent) bottom/100% 10px no-repeat scroll,var(--card)}
 .mfl.scroll .li{scroll-snap-align:start;background:transparent}
+.phone.modal-open .bottom{visibility:hidden}
 .copyrow{display:flex;align-items:center;gap:8px;text-align:left}
 .seg{display:flex;background:var(--btn);border-radius:12px;padding:3px;margin:0 0 12px}
 .seg button{flex:1;height:40px;border-radius:10px;font-weight:600;font-size:13px;color:#4F6668;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -1745,6 +1746,8 @@ function render(scrollTop){
   {const n=ownOpen()+teamOpen();const b=document.getElementById('opgBadge');b.textContent=n||'';b.hidden=!n;document.querySelector('#tabs [data-tab=opgaver]').setAttribute('aria-label',n?'Opgaver, '+n+' venter':'Opgaver');}
   {const ct=document.getElementById('ctitle');ct.dataset.label=({overblik:'Overblik',registrer:'Registrér',opgaver:'Opgaver',profil:'Min profil'})[id]||'';}
   if(scrollTop) screen.scrollTop=0;
+  
+  document.querySelector('.phone').classList.toggle('modal-open',!!screen.querySelector('.modal-bg'));
   syncTitle();
   {const ml=document.querySelector('.mfl.scroll');if(ml){const r=ml.children;if(r.length>3)ml.style.maxHeight=(r[2].offsetTop+r[2].offsetHeight)+'px';if(S.mf.lsc!=null)ml.scrollTop=S.mf.lsc;else{const c=ml.querySelector('[aria-checked=true]');if(c)ml.scrollTop=c.offsetTop;}ml.addEventListener('scroll',()=>{S.mf.lsc=ml.scrollTop;},{passive:true});}}
   const q=document.getElementById('q'); if(q&&id==='tilfoej'&&S.focusQ){q.focus();q.setSelectionRange(q.value.length,q.value.length);S.focusQ=false;}
