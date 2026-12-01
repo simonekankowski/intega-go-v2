@@ -385,6 +385,11 @@ input{font:inherit;color:inherit}
 .mfl .li{font-weight:600}.mfl .li .sub{font-weight:400;color:var(--muted)}
 
 .btnp:disabled,.btnp[disabled]{background:#E7EBEB;color:#6A8385;cursor:default;box-shadow:none}
+
+.mfcal .day:not(.dis):not(.sel){color:var(--ink);font-weight:600;background:#EDF1F1;border-radius:12px;box-shadow:inset 0 0 0 3px #fff}
+.mfcal .day.today:not(.sel){box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px var(--ink);border-radius:12px;background-clip:padding-box}
+.mfcal .wkn{background:none}
+.mfcal .day.dis{opacity:.35;font-weight:400}
 .copyrow{display:flex;align-items:center;gap:8px;text-align:left}
 .seg{display:flex;background:var(--btn);border-radius:12px;padding:3px;margin:0 0 12px}
 .seg button{flex:1;height:40px;border-radius:10px;font-weight:600;font-size:13px;color:#4F6668;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -1091,7 +1096,7 @@ flere(){
   }
   h+='<p class="sec-h">Hvilke dage?</p><p class="helper" style="margin:-4px 4px 8px">'+(M.mode==='kopi'?'Vælg de dage, du vil kopiere arbejdstiden til.':'Vælg de dage, du vil registrere tiderne på.')+'</p>';
   const dim=new Date(2026,mo+1,0).getDate(),sel={};keys.forEach(k=>{const[a,b]=k.split('-').map(Number);if(a===mo)sel[b]=true;});
-  h+=cal({year:2026,month:mo,multi:sel,today:mo===7?25:null,wk:true,wkStart:{5:23,6:27,7:31}[mo],box:true,navPrev:'mfprev',navNext:'mfnext',prevDis:mo<=5,nextDis:mo>=7,dis:d=>!ok(d),dots:Array.from({length:dim},(_,i)=>i+1).filter(d=>regM(mo,d)>0)});
+  h+='<div class="mfcal">'+cal({year:2026,month:mo,multi:sel,today:mo===7?25:null,wk:true,wkStart:{5:23,6:27,7:31}[mo],box:true,navPrev:'mfprev',navNext:'mfnext',prevDis:mo<=5,nextDis:mo>=7,dis:d=>!ok(d),dots:Array.from({length:dim},(_,i)=>i+1).filter(d=>regM(mo,d)>0)})+'</div>';
   h+='<button class="lnk" style="margin:8px 4px 0" data-act="mfall">Vælg alle hverdage uden arbejdstid i '+MONTHS[mo]+'</button><p class="helper" style="margin:4px 4px 0">Dage med arbejdstid og dage efter i dag kan ikke vælges.</p>';
   if(n){const by={};keys.forEach(k=>{const[a,b]=k.split('-').map(Number);(by[a]=by[a]||[]).push(b);});
     const txt=Object.keys(by).map(Number).sort((a,b)=>a-b).map(a=>by[a].map(d=>d+'.').join(', ')+' '+MS[a]).join(' · ');
