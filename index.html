@@ -396,6 +396,7 @@ input{font:inherit;color:inherit}
 background:linear-gradient(var(--card) 30%,rgba(255,255,255,0)) top/100% 24px no-repeat local,linear-gradient(rgba(255,255,255,0),var(--card) 70%) bottom/100% 24px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(6,48,51,.18),transparent) top/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(6,48,51,.18),transparent) bottom/100% 10px no-repeat scroll,var(--card)}
 .mfl.scroll .li{scroll-snap-align:start;background:transparent}
 .phone.modal-open .bottom{visibility:hidden}
+.fv2{font-weight:600;color:var(--ink);white-space:nowrap}
 .copyrow{display:flex;align-items:center;gap:8px;text-align:left}
 .seg{display:flex;background:var(--btn);border-radius:12px;padding:3px;margin:0 0 12px}
 .seg button{flex:1;height:40px;border-radius:10px;font-weight:600;font-size:13px;color:#4F6668;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -1329,10 +1330,17 @@ fridage(){
   };
   const d2=x=>x.toFixed(2).replace('.',','),dg=x=>(Number.isInteger(x)?x:d2(x))+(x===1?' dag':' dage');
   const k=S.fy||'nu',f=FY[k],tilb=f.opt-f.brugt,tot=(FY.nu.opt-FY.nu.brugt)+(FY.sidst.opt-FY.sidst.brugt);
+  
+  const st=(l,s2,v,big)=>'<div class="li"><span>'+l+'<span class="sub">'+s2+'</span></span><span class="'+(big?'fsal':'fv2')+'">'+v+'</span></div>';
   let h=head('back')+'<h1 class="title" style="margin-top:-8px">Ferie</h1>'+
-    '<button class="statusbox" style="width:100%;text-align:left;margin-bottom:16px" data-opg="ferieov">'+I.warn+'<span><b style="display:block">3 dage skal holdes senest 31. dec. 2026</b>De er fra ferieåret 2025/26. Planlæg dem, eller aftal at overføre dem.</span></button>'+
-    '<div class="list"><div class="li"><span>Til rådighed<span class="sub">Opdateret i dag kl. 10.42</span></span><span class="fsal">'+String(Math.round(tot*10)/10).replace('.',',')+' dage</span></div></div>'+
-    
+    '<button class="statusbox" style="width:100%;text-align:left;margin-bottom:16px" data-opg="ferieov">'+I.warn+'<span><b style="display:block">3 dage skal holdes senest 31. dec. 2026</b>Planlæg dem, eller aftal at overføre dem.</span></button>'+
+    '<div class="list">'+st('Til rådighed','Opdateret i dag kl. 10.42',String(Math.round(tot*10)/10).replace('.',',')+' dage',true)+
+      st('Brugt','I ferieåret, siden 1. sep. 2026',String(FY.nu.brugt).replace('.',',')+' dage')+
+      st('Du optjener','Hver måned, du er ansat med løn','2,08 dage pr. md.')+'</div>'+
+    '<button class="btnp" data-type="Ferie">Registrér ferie</button>'+
+    '<button class="lnk fold" data-act="fedet" aria-expanded="'+!!S.feDet+'" style="margin-top:16px">'+(S.feDet?'Skjul detaljer':'Se detaljer')+'</button>';
+  if(!S.feDet) return h;
+  h+=
     '<p class="sec-h">Ferieår</p><div class="seg" role="tablist" aria-label="Ferieår">'+[['nu','2026/27 · nu'],['sidst','2025/26']].map(x=>'<button role="tab" data-act="fy_'+x[0]+'" aria-selected="'+(k===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
     '<p class="helper" style="margin:-8px 4px 16px">Optjent '+f.per+'. Kan holdes til '+f.hold+'.</p>'+
     '<div class="list"><div class="li"><span>Ret til<span class="sub">Efter ferieloven, 2,08 dag pr. måned</span></span><span class="v">'+dg(f.ret)+'</span></div>'+
@@ -1345,8 +1353,7 @@ fridage(){
   h+='<p class="sec-h">Optjent måned for måned</p><div class="list">'+showM.join('')+'</div>'+(rows.length>3?(S.fyAll?'<button class="lnk fold" data-act="fyless" aria-expanded="true">Vis færre måneder</button>':'<button class="lnk fold" data-act="fyall" aria-expanded="false">Vis alle '+rows.length+' måneder</button>'):'')+
     (k==='nu'?'<p class="helper">Du optjener 2,08 feriedag for hver måned, du er ansat med løn. Er du timelønnet, optjener du feriepenge i stedet for løn under ferie.</p>':'<p class="helper">12 måneder × 2,08 dag giver 25 dage. Tallet rundes op efter ferieloven.</p>');
   h+='<p class="sec-h">Andre fridage</p><div class="list"><div class="li"><span>Feriefridage<span class="sub">Efter din overenskomst · 5 dage pr. ferieår</span></span><span class="v">3 dage tilbage</span></div><div class="li"><span>Seniordage<span class="sub">Efter din overenskomst</span></span><span class="v">2 dage tilbage</span></div><div class="li"><span>Omsorgsdage<span class="sub">Efter din overenskomst · 2 dage pr. år</span></span><span class="v">2 dage tilbage</span></div></div>'+
-    '<p class="helper">Feriefridage, seniordage og omsorgsdage tæller ikke med i din feriesaldo.</p>'+
-    '<button class="btnp" data-type="Ferie" style="margin-top:8px">Registrér ferie</button>';
+    '<p class="helper">Feriefridage, seniordage og omsorgsdage tæller ikke med i din feriesaldo.</p>';
   return h;
 },
 
@@ -1591,7 +1598,7 @@ const screen=document.getElementById('screen');
 function syncTitle(){const ct=document.getElementById('ctitle');const lab=ct.dataset.label||'';const t=screen.querySelector('h1.title');const show=!!(lab&&t&&t.getBoundingClientRect().bottom<screen.getBoundingClientRect().top+52);ct.classList.toggle('show',show);ct.textContent=show?lab:'';}
 screen.addEventListener('scroll',syncTitle,{passive:true});
 
-const EN={"Vælg de dage, du vil kopiere arbejdstiden til.":"Choose the days to copy the working time to.","Vælg de dage, du vil registrere tiderne på.":"Choose the days to register the times on.","Kun arbejdstiden kopieres. Kørsel, udlæg og fravær kopieres ikke.":"Only the working time is copied. Mileage, expenses and absence are not copied.","Kopiér til andre dage":"Copy to other days","Kopiér arbejdstid fra":"Copy working time from","Registrér på flere dage":"Register on several days","Hvad skal registreres?":"What do you want to register?","Kopiér fra en dag":"Copy from a day","Skriv tider":"Enter times","Hvilke dage?":"Which days?","Samme tid på flere dage":"Same hours on several days","Kopiér arbejdstid":"Copy working hours","Kopiér fra":"Copy from","Til":"To","Vælg alle hverdage uden arbejdstid":"Select all weekdays without hours","Din normtid":"Your standard hours","Til fleks":"To flexi time","Trækkes fra fleks":"Taken from flexi time","Hvad skal de ekstra timer være?":"What should the extra hours be?","Omsorgsdage":"Care days","Barns 1. sygedag":"Child's 1st sick day","Barns 2. sygedag":"Child's 2nd sick day","Ikke dækket":"Not covered","Resten af dagen":"Rest of the day","Med løn":"Paid","Gå til Hold fri":"Go to Take time off","Registreres":"Recorded","Del af dagen":"Part of the day","Ferie, fleks, fri for egen regning m.m.":"Holiday, flexi time, unpaid leave etc.","Uden løn":"Unpaid","Fri uden løn":"Unpaid leave","Forventet løntræk":"Expected pay deduction","Ferie tilbage bagefter":"Holiday left afterwards","Hold dem som ferie på forskud i stedet":"Take them as holiday in advance instead","Hold den som ferie på forskud i stedet":"Take it as holiday in advance instead","Hold fri":"Take time off","Hvad vil du bruge?":"What will you use?","Tryk på første og sidste dag.":"Tap the first and last day.","Fleksfri":"Flexi time off","Tilbage bagefter":"Left afterwards","Til gode bagefter":"In credit afterwards",
+const EN={"Se detaljer":"See details","Skjul detaljer":"Hide details","Brugt":"Used","I ferieåret, siden 1. sep. 2026":"This holiday year, since 1 Sep 2026","Du optjener":"You earn","Hver måned, du er ansat med løn":"Each month you are employed with pay","2,08 dage pr. md.":"2.08 days per month","Planlæg dem, eller aftal at overføre dem.":"Plan them, or agree to transfer them.","Vælg de dage, du vil kopiere arbejdstiden til.":"Choose the days to copy the working time to.","Vælg de dage, du vil registrere tiderne på.":"Choose the days to register the times on.","Kun arbejdstiden kopieres. Kørsel, udlæg og fravær kopieres ikke.":"Only the working time is copied. Mileage, expenses and absence are not copied.","Kopiér til andre dage":"Copy to other days","Kopiér arbejdstid fra":"Copy working time from","Registrér på flere dage":"Register on several days","Hvad skal registreres?":"What do you want to register?","Kopiér fra en dag":"Copy from a day","Skriv tider":"Enter times","Hvilke dage?":"Which days?","Samme tid på flere dage":"Same hours on several days","Kopiér arbejdstid":"Copy working hours","Kopiér fra":"Copy from","Til":"To","Vælg alle hverdage uden arbejdstid":"Select all weekdays without hours","Din normtid":"Your standard hours","Til fleks":"To flexi time","Trækkes fra fleks":"Taken from flexi time","Hvad skal de ekstra timer være?":"What should the extra hours be?","Omsorgsdage":"Care days","Barns 1. sygedag":"Child's 1st sick day","Barns 2. sygedag":"Child's 2nd sick day","Ikke dækket":"Not covered","Resten af dagen":"Rest of the day","Med løn":"Paid","Gå til Hold fri":"Go to Take time off","Registreres":"Recorded","Del af dagen":"Part of the day","Ferie, fleks, fri for egen regning m.m.":"Holiday, flexi time, unpaid leave etc.","Uden løn":"Unpaid","Fri uden løn":"Unpaid leave","Forventet løntræk":"Expected pay deduction","Ferie tilbage bagefter":"Holiday left afterwards","Hold dem som ferie på forskud i stedet":"Take them as holiday in advance instead","Hold den som ferie på forskud i stedet":"Take it as holiday in advance instead","Hold fri":"Take time off","Hvad vil du bruge?":"What will you use?","Tryk på første og sidste dag.":"Tap the first and last day.","Fleksfri":"Flexi time off","Tilbage bagefter":"Left afterwards","Til gode bagefter":"In credit afterwards",
 "Overblik":"Overview","Registrér":"Register","Assistent":"Assistant","Opgaver":"Tasks","Min profil":"My profile",
 "Næste løn":"Next payday","Forventet løn efter skat · 30. okt.":"Estimated take-home pay · 30 Oct","16.840 kr.":"DKK 16,840","Forventet løn efter skat 30. oktober: 16.840 kroner. Ingen afvigelser. Se seneste lønseddel":"Estimated pay on 30 October, about 16,840 kroner. In line with your usual pay. See your last payslip","Ingen afvigelser":"In line with your usual pay","Seneste løn":"Last payslip","Ferie":"Holiday","til rådighed":"available","Fleks":"Flexitime","til gode":"in credit","Udlæg":"Expenses",
 "Nye notifikationer":"New notifications","Se alle":"See all","Du mangler at registrere 2 dage":"You have 2 days to register","20. og 21. august · Der ligger forslag klar":"20 and 21 August · Suggestions are ready",
@@ -1839,6 +1846,7 @@ screen.addEventListener('click',e=>{
   else if(a.startsWith('frit_')){S.friType=a.slice(5);render();}
   else if(a==='efrrest_0'||a==='efrrest_1'){S.efrRest=a==='efrrest_1';render();}
   else if(a==='fmprev'||a==='fmnext'){S.fmo=Math.max(0,(S.fmo||0)+(a==='fmprev'?1:-1));render();}
+  else if(a==='fedet'){S.feDet=!S.feDet;render();}
   else if(a==='fyall'||a==='fyless'){S.fyAll=a==='fyall';render();}
   else if(a==='rv_uge'||a==='rv_maaned'){S.regView=a.slice(3);render();}
   else if(a==='wkprev'||a==='wknext'){S.sel=Math.min(Math.max(S.sel+(a==='wknext'?7:-7),1),31);render();}
