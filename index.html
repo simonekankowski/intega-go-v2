@@ -390,6 +390,10 @@ input{font:inherit;color:inherit}
 .mfcal .day.dis{opacity:1;color:#C3CCCD;font-weight:400}
 .mfcal .day.dis .dot{background:#C3CCCD}
 .mfcal .wkn{background:none}
+
+.mfl.scroll{position:relative;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;
+background:linear-gradient(var(--card) 30%,rgba(255,255,255,0)) top/100% 24px no-repeat local,linear-gradient(rgba(255,255,255,0),var(--card) 70%) bottom/100% 24px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(6,48,51,.18),transparent) top/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(6,48,51,.18),transparent) bottom/100% 10px no-repeat scroll,var(--card)}
+.mfl.scroll .li{scroll-snap-align:start;background:transparent}
 .copyrow{display:flex;align-items:center;gap:8px;text-align:left}
 .seg{display:flex;background:var(--btn);border-radius:12px;padding:3px;margin:0 0 12px}
 .seg button{flex:1;height:40px;border-radius:10px;font-weight:600;font-size:13px;color:#4F6668;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -1087,9 +1091,9 @@ flere(){
   const keys=Object.keys(M.days).filter(k=>M.days[k]).sort((a,b)=>{const[x,y]=a.split('-').map(Number),[u,v]=b.split('-').map(Number);return x-u||y-v;}),n=keys.length;
   let h=head('x')+'<h1 class="title" style="margin-top:-8px">Registrér på flere dage</h1>';
   h+='<p class="sec-h" style="margin-top:24px">Hvad skal registreres?</p><div class="seg" role="radiogroup" aria-label="Hvad skal registreres?">'+[['kopi','Kopiér fra en dag'],['tid','Skriv tider']].map(o=>'<button role="radio" data-act="mfm_'+o[0]+'" aria-checked="'+(M.mode===o[0])+'" aria-selected="'+(M.mode===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
-  if(M.mode==='kopi'){const fr=[];for(let d=25;d>0&&fr.length<3;d--)if(regMin(d))fr.push(d);if(!fr.includes(M.from))fr.unshift(M.from);
-    const desc=d=>d===24?'07:00–11:00 og 13:30–17:00 · 7 t 30 min':'08:00–16:00 · 30 min pause · 7 t 30 min';
-    h+='<div class="list mfl" role="radiogroup" aria-label="Kopiér fra" style="margin-top:16px">'+fr.map(d=>'<button class="li rad" role="radio" aria-checked="'+(d===M.from)+'" data-act="mff_'+d+'"><span class="rdot" aria-hidden="true"></span><span style="flex:1">'+cap(WDL[new Date(2026,7,d).getDay()])+' '+lb(d)+'<span class="sub">'+desc(d)+'</span></span></button>').join('')+'</div>';h+='<p class="helper" style="margin:8px 4px 0">Kun arbejdstiden kopieres. Kørsel, udlæg og fravær kopieres ikke.</p>';
+  if(M.mode==='kopi'){const fr=[];for(let d=25;d>0;d--)if(regMin(d))fr.push(d);if(!fr.includes(M.from))fr.unshift(M.from);
+    const desc=d=>d===24?'07:00–11:00 og 13:30–17:00 · 7 t 30 min':'08:00–16:00 · 30 min pause · '+FT(regMin(d));
+    h+='<div class="list mfl scroll" role="radiogroup" aria-label="Kopiér fra" tabindex="0" style="margin-top:16px">'+fr.map(d=>'<button class="li rad" role="radio" aria-checked="'+(d===M.from)+'" data-act="mff_'+d+'"><span class="rdot" aria-hidden="true"></span><span style="flex:1">'+cap(WDL[new Date(2026,7,d).getDay()])+' '+lb(d)+'<span class="sub">'+desc(d)+'</span></span></button>').join('')+'</div>';h+='<p class="helper" style="margin:8px 4px 0">Kun arbejdstiden kopieres. Kørsel, udlæg og fravær kopieres ikke.</p>';
   } else {
     h+='<div class="formcard" style="margin-top:16px"><div class="field"><label for="mfs">Start</label><input class="inline-val ival" id="mfs" type="time" lang="da-DK" value="'+M.start+'"></div><div class="field"><label for="mfe">Slut</label><input class="inline-val ival" id="mfe" type="time" lang="da-DK" value="'+M.end+'"></div>'+
       '<div class="field"><label for="mfp">Ubetalt pause</label><span class="ivwrap"><input class="inline-val ival" id="mfp" type="number" inputmode="numeric" min="0" step="5" value="'+M.pause+'" style="width:80px"><span class="ivsuf">min</span></span></div></div>';
@@ -1741,6 +1745,7 @@ function render(scrollTop){
   {const ct=document.getElementById('ctitle');ct.dataset.label=({overblik:'Overblik',registrer:'Registrér',opgaver:'Opgaver',profil:'Min profil'})[id]||'';}
   if(scrollTop) screen.scrollTop=0;
   syncTitle();
+  {const ml=document.querySelector('.mfl.scroll');if(ml){const r=ml.children;if(r.length>3)ml.style.maxHeight=(r[2].offsetTop+r[2].offsetHeight)+'px';if(S.mf.lsc!=null)ml.scrollTop=S.mf.lsc;else{const c=ml.querySelector('[aria-checked=true]');if(c)ml.scrollTop=c.offsetTop;}ml.addEventListener('scroll',()=>{S.mf.lsc=ml.scrollTop;},{passive:true});}}
   const q=document.getElementById('q'); if(q&&id==='tilfoej'&&S.focusQ){q.focus();q.setSelectionRange(q.value.length,q.value.length);S.focusQ=false;}
 }
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){if(AI.open)closeAI(true);S.q='';tab(b.dataset.tab);}});
