@@ -386,10 +386,11 @@ input{font:inherit;color:inherit}
 
 .btnp:disabled,.btnp[disabled]{background:#E7EBEB;color:#6A8385;cursor:default;box-shadow:none}
 
-.mfcal .day:not(.dis):not(.sel){color:var(--ink);font-weight:600;background:#EDF1F1;border-radius:12px;box-shadow:inset 0 0 0 3px #fff}
+.mfcal .day:not(.dis):not(.sel){color:var(--ink);font-weight:600;background-color:#EDF1F1}
 .mfcal .day.dis{opacity:1;color:#C3CCCD;font-weight:400}
 .mfcal .day.dis .dot{background:#C3CCCD}
 .mfcal .wkn{background:none}
+.mfcal .day:not(.dis){border:3px solid transparent;background-clip:padding-box;box-shadow:none;border-radius:14px;box-sizing:border-box}
 
 .mfl.scroll{position:relative;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;
 background:linear-gradient(var(--card) 30%,rgba(255,255,255,0)) top/100% 24px no-repeat local,linear-gradient(rgba(255,255,255,0),var(--card) 70%) bottom/100% 24px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(6,48,51,.18),transparent) top/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(6,48,51,.18),transparent) bottom/100% 10px no-repeat scroll,var(--card)}
