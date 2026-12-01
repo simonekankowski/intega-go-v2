@@ -381,6 +381,8 @@ input{font:inherit;color:inherit}
 .wday[aria-pressed="true"] .wn,.wday[aria-pressed="true"] .wdt,.wday[aria-pressed="true"] .wh{color:#fff}
 .wday:disabled{opacity:.35}
 .wks{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:8px;padding:10px 4px 8px;font-size:13px}
+
+.mfl .li{font-weight:600}.mfl .li .sub{font-weight:400;color:var(--muted)}
 .copyrow{display:flex;align-items:center;gap:8px;text-align:left}
 .seg{display:flex;background:var(--btn);border-radius:12px;padding:3px;margin:0 0 12px}
 .seg button{flex:1;height:40px;border-radius:10px;font-weight:600;font-size:13px;color:#4F6668;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -1077,10 +1079,10 @@ flere(){
   const per=M.mode==='kopi'?450:Math.max(0,mins(M.end)-mins(M.start)-M.pause);
   const keys=Object.keys(M.days).filter(k=>M.days[k]).sort((a,b)=>{const[x,y]=a.split('-').map(Number),[u,v]=b.split('-').map(Number);return x-u||y-v;}),n=keys.length;
   let h=head('x')+'<h1 class="title" style="margin-top:-8px">Registrér på flere dage</h1>';
-  h+='<p class="sec-h" style="margin-top:0">Hvad skal registreres?</p><div class="seg" role="radiogroup" aria-label="Hvad skal registreres?">'+[['kopi','Kopiér fra en dag'],['tid','Skriv tider']].map(o=>'<button role="radio" data-act="mfm_'+o[0]+'" aria-checked="'+(M.mode===o[0])+'" aria-selected="'+(M.mode===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
+  h+='<p class="sec-h" style="margin-top:24px">Hvad skal registreres?</p><div class="seg" role="radiogroup" aria-label="Hvad skal registreres?">'+[['kopi','Kopiér fra en dag'],['tid','Skriv tider']].map(o=>'<button role="radio" data-act="mfm_'+o[0]+'" aria-checked="'+(M.mode===o[0])+'" aria-selected="'+(M.mode===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
   if(M.mode==='kopi'){const fr=[];for(let d=25;d>0&&fr.length<3;d--)if(regMin(d))fr.push(d);if(!fr.includes(M.from))fr.unshift(M.from);
     const desc=d=>d===24?'07:00–11:00 og 13:30–17:00 · 7 t 30 min':'08:00–16:00 · 30 min pause · 7 t 30 min';
-    h+='<div class="list" role="radiogroup" aria-label="Kopiér fra" style="margin-top:16px">'+fr.map(d=>'<button class="li rad" role="radio" aria-checked="'+(d===M.from)+'" data-act="mff_'+d+'"><span class="rdot" aria-hidden="true"></span><span style="flex:1">'+cap(WDL[new Date(2026,7,d).getDay()])+' '+lb(d)+'<span class="sub">'+desc(d)+'</span></span></button>').join('')+'</div>';h+='<p class="helper" style="margin:8px 4px 0">Kun arbejdstiden kopieres: start, slut og pause. Kørsel, udlæg og fravær kopieres ikke.</p>';
+    h+='<div class="list mfl" role="radiogroup" aria-label="Kopiér fra" style="margin-top:16px">'+fr.map(d=>'<button class="li rad" role="radio" aria-checked="'+(d===M.from)+'" data-act="mff_'+d+'"><span class="rdot" aria-hidden="true"></span><span style="flex:1">'+cap(WDL[new Date(2026,7,d).getDay()])+' '+lb(d)+'<span class="sub">'+desc(d)+'</span></span></button>').join('')+'</div>';h+='<p class="helper" style="margin:8px 4px 0">Kun arbejdstiden kopieres: start, slut og pause. Kørsel, udlæg og fravær kopieres ikke.</p>';
   } else {
     h+='<div class="formcard" style="margin-top:16px"><div class="field"><label for="mfs">Start</label><input class="inline-val ival" id="mfs" type="time" lang="da-DK" value="'+M.start+'"></div><div class="field"><label for="mfe">Slut</label><input class="inline-val ival" id="mfe" type="time" lang="da-DK" value="'+M.end+'"></div>'+
       '<div class="field"><label for="mfp">Ubetalt pause</label><span class="ivwrap"><input class="inline-val ival" id="mfp" type="number" inputmode="numeric" min="0" step="5" value="'+M.pause+'" style="width:80px"><span class="ivsuf">min</span></span></div></div>';
