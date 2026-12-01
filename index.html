@@ -1341,7 +1341,7 @@ fridage(){
     '<button class="lnk fold" data-act="fedet" aria-expanded="'+!!S.feDet+'" style="margin-top:16px">'+(S.feDet?'Skjul detaljer':'Se detaljer')+'</button>';
   if(!S.feDet) return h;
   h+=
-    '<p class="sec-h">Ferieår</p><div class="seg" role="tablist" aria-label="Ferieår">'+[['nu','2026/27 · nu'],['sidst','2025/26']].map(x=>'<button role="tab" data-act="fy_'+x[0]+'" aria-selected="'+(k===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
+    '<p class="sec-h">Ferieår</p><div class="seg" role="tablist" aria-label="Ferieår">'+[['sidst','2025/26'],['nu','2026/27 · nu']].map(x=>'<button role="tab" data-act="fy_'+x[0]+'" aria-selected="'+(k===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
     '<p class="helper" style="margin:-8px 4px 16px">Optjent '+f.per+'. Kan holdes til '+f.hold+'.</p>'+
     '<div class="list"><div class="li"><span>Ret til<span class="sub">Efter ferieloven, 2,08 dag pr. måned</span></span><span class="v">'+dg(f.ret)+'</span></div>'+
     '<div class="li"><span>Optjent'+(k==='nu'?' til nu':'')+'</span><span class="v">'+d2(f.opt)+' dage</span></div>'+
