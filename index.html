@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="da">
-<head>
-<meta name="robots" content="noindex, nofollow">
+<head><meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Intega Go · prototype</title>
@@ -1030,7 +1029,7 @@ registrer(){
       '<div class="sugg-a"><button class="btns" data-go="arbejdstid">Ret</button><button class="btnp" data-act="acceptsugg">Registrér</button></div></div>';
   }
   
-  if(S.sel<=25&&regMin(S.sel)>0)h+='<button class="lnk copyrow" style="margin:12px 4px 0" data-act="copyfrom" data-from="'+S.sel+'">'+I.plus+' Kopiér arbejdstiden til andre dage</button><p class="helper" style="margin:0 4px 0 38px">Kun arbejdstiden ('+FT(regMin(S.sel))+') kopieres'+(h.includes('koersel')||h.includes('udlaeg')||h.includes('basis')?'. Kørsel, udlæg og fravær bliver på dagen.':'.')+'</p>';
+  if(S.sel<=25&&regMin(S.sel)>0)h+='<button class="lnk copyrow" style="margin:12px 4px 0" data-act="copyfrom" data-from="'+S.sel+'">'+I.plus+' Kopiér arbejdstiden til andre dage</button>';
   
   {const wdN=new Date(2026,7,S.sel).getDay();if(!RD[S.sel]&&S.sel<=25&&wdN%6&&(!h.slice(h0)||MISSING.includes(S.sel))){let p=S.sel-1;while(p>0&&!regMin(p))p--;
     if(p>0){const wdp=['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'][new Date(2026,7,p).getDay()];
